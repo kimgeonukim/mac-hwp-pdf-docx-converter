@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DocConv</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-token="__TOKEN__" data-startup="__STARTUP__">
+  <header id="toolbar">
+    <div class="group">
+      <button id="btn-open" class="primary" title="파일 열기 (⌘O)">열기</button>
+      <div class="menu">
+        <button id="btn-export" disabled title="새 파일로 내보내기">내보내기 ▾</button>
+        <div id="export-menu" hidden>
+          <button data-fmt="pdf">PDF</button>
+          <button data-fmt="docx">Word (.docx)</button>
+          <button data-fmt="hwpx">한글 (.hwpx)</button>
+        </div>
+      </div>
+    </div>
+    <div class="group" id="fmt-group">
+      <button data-cmd="bold" title="굵게 (⌘B)"><b>B</b></button>
+      <button data-cmd="italic" title="기울임 (⌘I)"><i>I</i></button>
+      <button data-cmd="underline" title="밑줄 (⌘U)"><u>U</u></button>
+      <label class="size" title="글자 크기(pt)">
+        <input id="size" type="number" min="1" max="200" step="0.5" value="10"> pt
+      </label>
+      <label class="color" title="글자 색"><input id="color" type="color" value="#000000"></label>
+    </div>
+    <div class="group">
+      <button data-cmd="justifyLeft" title="왼쪽 정렬">⇤</button>
+      <button data-cmd="justifyCenter" title="가운데 정렬">⇔</button>
+      <button data-cmd="justifyRight" title="오른쪽 정렬">⇥</button>
+      <button data-cmd="justifyFull" title="양쪽 정렬">☰</button>
+    </div>
+    <div class="group">
+      <button data-cmd="undo" title="실행 취소 (⌘Z)">↶</button>
+      <button data-cmd="redo" title="다시 실행 (⇧⌘Z)">↷</button>
+      <select id="zoom" title="확대/축소">
+        <option value="0.75">75%</option><option value="1" selected>100%</option>
+        <option value="1.25">125%</option><option value="1.5">150%</option>
+      </select>
+    </div>
+    <div id="docname"></div>
+  </header>
+
+  <main id="canvas">
+    <div id="empty">
+      <h1>DocConv</h1>
+      <p>Word, 한글(HWP/HWPX), PDF 문서를 열어 글자와 서식을 고치고<br>PDF · Word · 한글(HWPX)로 내보냅니다.</p>
+      <button id="btn-open2" class="primary big">파일 열기</button>
+      <p class="note">원본 파일은 바뀌지 않아요. 내보내기는 항상 새 파일로 저장돼요.</p>
+    </div>
+    <div id="page" hidden><div id="doc"></div></div>
+  </main>
+
+  <footer id="status"><span id="msg">준비됨</span></footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Skeleton.hwpx: 빈 HWPX 문서 템플릿. python-hwpx(https://github.com/airmang/python-hwpx, Apache-2.0)에 포함된 파일을 복사해 사용한다.

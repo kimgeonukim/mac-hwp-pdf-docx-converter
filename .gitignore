@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+dist/
+build/
+samples/
+build_assets/pyinstaller.log
+build_assets/DocConv.spec
