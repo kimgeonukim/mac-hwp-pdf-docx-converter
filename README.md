@@ -75,18 +75,29 @@ PDF를 만들 때는 [LibreOffice](https://www.libreoffice.org/)가 필요해요
 
 표 구조와 그림을 고치는 기능은 아직 없어요. 지금은 글자와 서식 수정에 맞춰져 있어요.
 
+### Finder에서 바로 쓰기
+
+**앱으로 열기** — 파일을 우클릭 → *다음으로 열기* → DocConv. 앱이 켜져 있어도, 꺼져 있어도 그 파일이 열려요. (`.hwp` `.hwpx` `.docx` `.pdf`. 기본 앱은 바꾸지 않아요.)
+
+**우클릭 한 번으로 변환** — 아래를 한 번 실행하면 파일 우클릭 → *빠른 동작*에 변환 메뉴가 생겨요.
+
+```bash
+APP="$PWD/dist/DocConv.app" ./install_quick_actions.sh
+```
+
+- DocConv: PDF로 변환
+- DocConv: Word로 변환
+- DocConv: 한글(HWPX)로 변환
+
+결과는 원본과 같은 폴더에 저장되고 알림이 떠요. 여러 파일을 한 번에 골라도 돼요. 앱을 옮기면 스크립트를 다시 실행하세요. 메뉴가 안 보이면 *시스템 설정 → 키보드 → 키보드 단축키 → 서비스*에서 항목을 켜세요.
+
 ### 맥 앱(.app)으로 묶기
 
 ```bash
-R="$PWD"
-.venv/bin/pyinstaller --noconfirm --windowed --name DocConv \
-  --icon "$R/build_assets/DocConv.icns" --osx-bundle-identifier com.docconv.app \
-  --add-data "$R/docconv/data:docconv/data" --add-data "$R/docconv/app/static:docconv/app/static" \
-  --collect-submodules webview --collect-data docx --paths "$R" \
-  --distpath "$R/dist" --workpath "$R/build" --specpath "$R/build_assets" "$R/app_main.py"
+./build_app.sh
 ```
 
-`dist/DocConv.app`이 만들어져요. 서명이 없어서 처음 열 때 **우클릭 → 열기**를 눌러야 해요.
+`dist/DocConv.app`이 만들어져요(파일 연결 설정과 서명 포함). 서명이 없어서 처음 열 때 **우클릭 → 열기**를 눌러야 해요.
 
 ## 어떻게 동작하나
 
