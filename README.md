@@ -1,6 +1,6 @@
 <div align="center">
 
-# DocConv
+# Mac용 HWP · PDF · Word 변환 프로그램
 
 ### Word · 한글 · PDF를 서로 바꾸고, 맥에서 바로 고치는 문서 변환기
 
@@ -37,8 +37,8 @@ Word, 한글, PDF를 오가는 문서를 한 곳에서 다루려고 만든 맥�
 ### 1. 설치
 
 ```bash
-git clone https://github.com/kimgeonukim/docconv.git
-cd docconv
+git clone https://github.com/kimgeonukim/mac-hwp-pdf-docx-converter.git
+cd mac-hwp-pdf-docx-converter
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
